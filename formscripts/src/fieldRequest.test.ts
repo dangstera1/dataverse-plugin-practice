@@ -45,11 +45,7 @@ describe("test harness", () => {
   });
 });
 
-// TODO (you): replace each it.todo with a real test. Pattern:
-//   const ctx = buildForm(STATUS_APPROVED);
-//   onLoad(ctx);
-//   expect(...)
-// Then mutation-check each one: break the handler on purpose and confirm that test fails.
+// Each test was mutation-checked: breaking the matching line of the handler makes it fail.
 describe("onLoad", () => {
     it("Approved: shows Approved by, makes it required, shows the notification", () => {
         const ctx = buildForm(STATUS_APPROVED);
@@ -123,5 +119,3 @@ describe("onStatusChange", () => {
     });
 });
 
-// Keep the imports "used" until you write the tests (delete this line then).
-void [onLoad, onStatusChange, NOTIFICATION_ID];

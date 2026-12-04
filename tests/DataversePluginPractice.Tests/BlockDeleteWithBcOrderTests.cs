@@ -40,7 +40,6 @@ namespace DataversePluginPractice.Tests
             Assert.Contains("Target EntityReference is not an opportunity.", trace);
         }
 
-        // TODO: BC order present → blocked
         [Fact]
         public void Delete_with_bc_order_is_blocked()
         {
@@ -62,7 +61,6 @@ namespace DataversePluginPractice.Tests
             Assert.Contains("Test Opportunity", ex.Message);
         }
 
-        // TODO: No BC order → allowed
         [Fact]
         public void Delete_with_no_bc_order_is_allowed()
         {
@@ -81,7 +79,6 @@ namespace DataversePluginPractice.Tests
             Assert.Contains("No BC order found in pre-image. Allowing deletion.", trace);
         }
 
-        // TODO: No PreImage → blocked (fail closed)
         [Fact]
         public void Delete_with_no_preimage_is_blocked()
         {
@@ -98,7 +95,6 @@ namespace DataversePluginPractice.Tests
             Assert.Contains("system check", ex.Message, StringComparison.OrdinalIgnoreCase);
         }
 
-        // TODO: Target is an Entity → allowed
         [Fact]
         public void Delete_with_target_as_entity_is_allowed()
         {

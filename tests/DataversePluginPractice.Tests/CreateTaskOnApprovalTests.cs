@@ -43,7 +43,6 @@ namespace DataversePluginPractice.Tests
             Assert.Empty(_context.CreateQuery("task").ToList());
         }
 
-        // TODO (you): approved → task created (check subject and regardingobjectid)
         [Fact]
         public void Update_to_approved_creates_task()
         {
@@ -69,7 +68,6 @@ namespace DataversePluginPractice.Tests
             Assert.Equal(target.Id, task.GetAttributeValue<EntityReference>("regardingobjectid")?.Id);
         }
 
-        // TODO (you): already approved in the PreImage → no task
         [Fact]
         public void Update_to_approved_when_already_approved_creates_no_task()
         {
@@ -90,7 +88,6 @@ namespace DataversePluginPractice.Tests
             Assert.Empty(_context.CreateQuery("task").ToList());
         }
 
-        // TODO (you): other status → no task
         [Fact]
         public void Update_to_other_status_creates_no_task()
         {
@@ -112,7 +109,6 @@ namespace DataversePluginPractice.Tests
         }
 
 
-        // TODO (you): no "Target" in InputParameters → no exception, no task
         [Fact]
         public void Update_with_no_target_creates_no_task()
         {
@@ -130,7 +126,6 @@ namespace DataversePluginPractice.Tests
             Assert.Empty(_context.CreateQuery("task").ToList());
         }
 
-        // TODO (you): no PreImage registered → no task
         [Fact]
         public void Update_with_no_preimage_creates_no_task()
         {

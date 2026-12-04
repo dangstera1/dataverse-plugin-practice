@@ -1,8 +1,9 @@
-// Field Request form script (the "shop assistant": it helps the user, it never enforces).
+// Field Request form script. It guides the user; it never enforces. Enforcement is the plugin's job,
+// because API calls, imports and flows never load the form.
 //
-// How it gets wired up in the form editor (for your notes, not needed for the tests):
-//   - Form OnLoad              -> onLoad
-//   - new_status column OnChange -> onStatusChange
+// Form event wiring (bundled as web resource new_/fieldrequest.js, global "FieldRequest"):
+//   - Form OnLoad                -> FieldRequest.onLoad
+//   - new_status column OnChange -> FieldRequest.onStatusChange
 //   - Tick "Pass execution context as first parameter" on both.
 //
 // The rule:
@@ -17,35 +18,27 @@ export const NOTIFICATION_ID = "fieldrequest-approved";
 export const NOTIFICATION_TEXT = "Approved requests create a follow-up task.";
 
 export function onLoad(executionContext: Xrm.Events.EventContext): void {
-    // TODO 1: get the form context from the execution context.
-    //         (Not Xrm.Page: it's deprecated and the tests won't set it up.)
+    // getFormContext(), not the deprecated Xrm.Page.
     var formContext = executionContext.getFormContext();
-
-    // TODO 2: apply the approval rules.
     applyApprovalRules(formContext);
 }
 
 export function onStatusChange(executionContext: Xrm.Events.EventContext): void {
-    // TODO 3: same as onLoad. Think about why sharing one function is right here.
+    // Same rules as on load: the result depends only on the current status, not on how we got here.
     applyApprovalRules(executionContext.getFormContext());
 }
 
 function applyApprovalRules(formContext: Xrm.FormContext): void {
-    // TODO 4: read new_status.
-    //   Hint: getAttribute takes a type parameter, e.g. getAttribute<Xrm.Attributes.OptionSetAttribute>(...),
-    //   and returns null if the column isn't on the form. Decide what to do then.
-    //   Hint: a column's visibility lives on its *control*; its required level lives on its *attribute*.
+    // Empty status (new record) or a missing column counts as "not approved": hide rather than require.
+    // Visibility lives on the control; required level lives on the attribute.
     var status = formContext.getAttribute<Xrm.Attributes.OptionSetAttribute>(STATUS_COLUMN)?.getValue();
     if (status && status == STATUS_APPROVED) {
-        // TODO 5: Approved -> show the control, set required level "required",
-        //         setFormNotification(NOTIFICATION_TEXT, "INFO", NOTIFICATION_ID
         formContext.getControl<Xrm.Controls.LookupControl>(APPROVED_BY_COLUMN)?.setVisible(true);
         formContext.getAttribute<Xrm.Attributes.LookupAttribute>(APPROVED_BY_COLUMN)?.setRequiredLevel("required");
         formContext.ui.setFormNotification(NOTIFICATION_TEXT, "INFO", NOTIFICATION_ID);
     } else {
-        // TODO 6: otherwise -> hide the control, required level "none", clearFormNotification(NOTIFICATION_ID).
-        //   Decide: should you also clear a value already in "Approved by"? Write down why either way.
-        // Answer: I decided not to clear the value in "Approved by" when the status is not approved. The reasoning is that if a user changes the status back to approved, they might expect the previously selected approver to still be there. Clearing it could lead to confusion or loss of data that the user intended to keep. However, this decision should be documented and communicated to users to avoid misunderstandings.
+        // Keep any existing "Approved by" value so switching back to Approved doesn't lose it.
+        // Trade-off: a non-approved record can keep a stale approver; if that matters, enforce it in a plugin.
         formContext.getControl<Xrm.Controls.LookupControl>(APPROVED_BY_COLUMN)?.setVisible(false);
         formContext.getAttribute<Xrm.Attributes.LookupAttribute>(APPROVED_BY_COLUMN)?.setRequiredLevel("none");
         formContext.ui.clearFormNotification(NOTIFICATION_ID);

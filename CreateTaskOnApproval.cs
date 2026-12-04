@@ -4,17 +4,15 @@ using System;
 namespace DataversePluginPractice
 {
     /// <summary>
-    /// Goal: when a Field Request's status changes to Approved, create a follow-up Task linked to it.
+    /// When a Field Request's status changes to Approved, creates a follow-up Task regarding it.
     ///
-    /// How it will be registered (the "ticket" you're building against):
+    /// Registration:
     ///   Message: Update   Table: new_fieldrequest   Stage: PostOperation   Mode: Synchronous
     ///   Filtering attributes: new_status
     ///   Pre-image named "PreImage" with new_status and new_name
     ///
-    /// Facts you'll need:
-    ///   Status column:  new_status  (a choice column; Approved = 100000001)
-    ///   Name column:    new_name
-    ///   Task table:     task  (columns: subject, description, regardingobjectid)
+    /// Columns: new_status (choice; Approved = 100000001), new_name.
+    /// The Task is created as the plugin user (least-privilege app user), not the calling user.
     /// </summary>
     public class CreateTaskOnApproval : PluginBase
     {
@@ -33,7 +31,6 @@ namespace DataversePluginPractice
 
             var context = localPluginContext.PluginExecutionContext;
 
-            // TODO 1: Get the record that changed ("Target") from the context. Stop if it isn't there.
             if (!context.InputParameters.Contains("Target") || !(context.InputParameters["Target"] is Entity))
             {
                 localPluginContext.Trace($"No target entity found in the input parameters. Message Name: {context.MessageName}");
@@ -42,25 +39,23 @@ namespace DataversePluginPractice
 
             var target = (Entity)context.InputParameters["Target"];
 
-            // TODO 2: Stop unless it's a new_fieldrequest and the update includes new_status.
             if (target.LogicalName != "new_fieldrequest" || !target.Contains("new_status"))
             {
                 localPluginContext.Trace("Target entity is not a new_fieldrequest or does not contain new_status.");
                 return;
             }
 
-            // TODO 3: Stop unless the new status is Approved.
             if (target.GetAttributeValue<OptionSetValue>("new_status")?.Value != StatusApproved)
             {
                 localPluginContext.Trace($"New status is not Approved. New Status: {target.GetAttributeValue<OptionSetValue>("new_status")?.Value}");
                 return;
             }
 
-            // TODO 4: Use the pre-image to stop if the status was ALREADY Approved before this save.
+            // The pre-image says whether the record was already Approved (no second task), and supplies the
+            // name when this update didn't change it. Without it on Update, the step is misregistered: fail closed.
             var name = target.GetAttributeValue<string>("new_name");
             if (context.PreEntityImages.TryGetValue("PreImage", out Entity preImage))
             {
-                // Retrieve attribute values safely
                 var previousStatus = preImage.GetAttributeValue<OptionSetValue>("new_status")?.Value;
                 if (previousStatus == StatusApproved)
                 {
@@ -76,14 +71,12 @@ namespace DataversePluginPractice
                 return;
             }
 
-            // TODO 5: Build a Task: subject with the request's name, a description, and "regarding" the request.
             var task = new Entity("task");
             string subjectName = $"Follow up on {(string.IsNullOrWhiteSpace(name) ? "Unnamed Request" : name)}";
             task["subject"] = subjectName;
             task["description"] = $"Field request approved on {DateTime.UtcNow:yyyy-MM-dd}. Schedule the field visit.";
             task["regardingobjectid"] = target.ToEntityReference();
 
-            // TODO 6: Create the Task, and write a trace message saying what you did.
             localPluginContext.Trace("Creating follow-up task.");
             var createdTaskGuid = localPluginContext.PluginUserService.Create(task);
             localPluginContext.Trace($"Follow-up task created with subject: {subjectName} and id <{createdTaskGuid}>");
