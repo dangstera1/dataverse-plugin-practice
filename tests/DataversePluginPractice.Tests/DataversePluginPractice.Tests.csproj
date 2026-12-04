@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Same framework as the plugin: Dataverse runs plugins on .NET Framework 4.8. -->
+    <TargetFramework>net48</TargetFramework>
+    <RootNamespace>DataversePluginPractice.Tests</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <!-- CS0618: FakeXrmEasy v1 marks XrmFakedContext obsolete to push v3, which doesn't support net48. -->
+    <NoWarn>$(NoWarn);CS0618</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" />
+    <!-- Fake in-memory Dataverse: a pretend organization service and plugin pipeline.
+         v1 (MIT, .NET Framework). v3 dropped net48, and plugins must stay on net48. -->
+    <PackageReference Include="FakeXrmEasy.9" Version="1.58.1" />
+    <!-- Same Dataverse SDK as the plugin. FakeXrmEasy v1 alone pulls in 9.0.0.5, which lacks
+         PluginTelemetry.ILogger (used by PluginBase), so the plugin would fail to load. -->
+    <PackageReference Include="Microsoft.CrmSdk.CoreAssemblies" Version="9.0.2.60" />
+    <!-- Lets the .NET SDK compile for net48 without Visual Studio's targeting packs. -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.*" PrivateAssets="All" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\dataverse-plugin-practice.csproj" />
+  </ItemGroup>
+
+</Project>

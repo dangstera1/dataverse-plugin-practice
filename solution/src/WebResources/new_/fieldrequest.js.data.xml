@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Registration record for the Field Request form script web resource.
+  The .js file next to this one is NOT hand-written: it's the esbuild bundle of formscripts/src/fieldRequest.ts
+  (run `npm run build` in formscripts/ before building this solution). It's git-ignored.
+  WebResourceType 3 = JScript.
+-->
+<WebResource>
+  <WebResourceId>{3b6a3f6a-e1a6-40c7-b32f-3f2a44f49314}</WebResourceId>
+  <Name>new_/fieldrequest.js</Name>
+  <DisplayName>Field Request form script</DisplayName>
+  <WebResourceType>3</WebResourceType>
+  <IntroducedVersion>1.0</IntroducedVersion>
+  <IsEnabledForMobileClient>0</IsEnabledForMobileClient>
+  <IsAvailableForMobileOffline>0</IsAvailableForMobileOffline>
+  <IsCustomizable>1</IsCustomizable>
+  <CanBeDeleted>1</CanBeDeleted>
+  <IsHidden>0</IsHidden>
+  <FileName>/WebResources/new_/fieldrequest.js</FileName>
+</WebResource>

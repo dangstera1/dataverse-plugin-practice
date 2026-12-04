@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Hand-written registration record for the plugin assembly (normally created by registering the plugin in a
+  dev environment, then pulled into source control with `pac solution sync`).
+  The build copies the compiled DLL next to this file. FullName must match the DLL's identity exactly:
+  if you change AssemblyVersion or the signing key, update FullName and every AssemblyQualifiedName.
+  Steps (Update of new_fieldrequest, etc.) are not included: see HANDOFF.md.
+-->
+<PluginAssembly FullName="dataverse-plugin-practice, Version=1.0.0.0, Culture=neutral, PublicKeyToken=59f0d03954565673" PluginAssemblyId="0273676c-a068-4b55-8e60-b4c9598c9faa" CustomizationLevel="1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsolationMode>2</IsolationMode>
+  <SourceType>0</SourceType>
+  <IntroducedVersion>1.0</IntroducedVersion>
+  <FileName>/PluginAssemblies/dataverse-plugin-practice-0273676C-A068-4B55-8E60-B4C9598C9FAA/dataverse-plugin-practice.dll</FileName>
+  <PluginTypes>
+    <PluginType AssemblyQualifiedName="DataversePluginPractice.CreateTaskOnApproval, dataverse-plugin-practice, Version=1.0.0.0, Culture=neutral, PublicKeyToken=59f0d03954565673" PluginTypeId="da6e938f-ece6-4279-9d2c-d37805f44b06" Name="DataversePluginPractice.CreateTaskOnApproval">
+      <FriendlyName>CreateTaskOnApproval</FriendlyName>
+    </PluginType>
+    <PluginType AssemblyQualifiedName="DataversePluginPractice.BlockDeleteWithBcOrder, dataverse-plugin-practice, Version=1.0.0.0, Culture=neutral, PublicKeyToken=59f0d03954565673" PluginTypeId="61ca787e-2fe8-40ad-8583-d23ca280c33f" Name="DataversePluginPractice.BlockDeleteWithBcOrder">
+      <FriendlyName>BlockDeleteWithBcOrder</FriendlyName>
+    </PluginType>
+  </PluginTypes>
+</PluginAssembly>

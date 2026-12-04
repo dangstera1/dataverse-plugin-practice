@@ -1,0 +1,21 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# Build output, at any depth (plugin, tests/, solution/)
+bin/
+obj/
+
+# vs intermediate directory
+.vs/
+
+# MSBuild Binary and Structured Log
+*.binlog
+
+# form scripts (Node)
+node_modules/
+/formscripts/dist
+
+# Strong-name signing key: never committed. CI recreates it from the PLUGIN_SNK_BASE64 secret.
+*.snk
+
+# Private session notes (job details, rates): local only.
+HANDOFF.md
